@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+
+/* Camera dock overlay */
+#cameraDock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 200px;
+  height: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 192, 37, 0.35);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  z-index: 50;
+  background: #0b0f1a;
+}
+#nyMessage {
+  position: fixed;
+  left: -100%;
+  top: 18%;
+  font-size: clamp(32px, 6vw, 96px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fffbe8;
+  text-shadow:
+    0 0 12px rgba(244, 192, 37, 0.9),
+    0 0 28px rgba(244, 192, 37, 0.6),
+    0 0 50px rgba(244, 192, 37, 0.35);
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+}
+#nyMessage.show {
+  animation: nyMarquee 6s ease-in-out infinite;
+  opacity: 1;
+}
+@keyframes nyMarquee {
+  0% { transform: translateX(-20%); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateX(60vw); opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(120vw); opacity: 0; }
+}
+#fireworksGlobal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+#cameraDock video,
+#cameraDock canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+#cameraDock video {
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+#cameraDock canvas { pointer-events: none; }
+
+#cameraBadge {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  padding: 2px 6px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 9999px;
+  color: #fff;
+}
+
+#controlsHidden { display: none; }
